@@ -93,7 +93,11 @@ export function construireMessages(question, contexte) {
  * URL de l'endpoint de streaming pour un fournisseur. Fonction PURE.
  * La clé Gemini voyage en paramètre d'URL (c'est le protocole de Google) ; la
  * clé OpenAI voyage en en-tête (cf. `entetes`).
- * @param {{fournisseur:string, modele:string, cle:string}} cfg
+ * `modele` est FACULTATIF : `normaliserConfig` pose la valeur par défaut, et
+ * l'endpoint OpenAI est fixe — il ne porte jamais le modèle. Le type l'exigeait
+ * pourtant, ce qui faisait échouer le contrôle de types sur un appel
+ * parfaitement valide.
+ * @param {{fournisseur:string, modele?:string, cle:string}} cfg
  */
 export function endpointPour(cfg) {
   const c = normaliserConfig(cfg);
